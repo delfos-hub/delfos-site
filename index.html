@@ -342,6 +342,17 @@ h2 span{-webkit-text-fill-color:currentColor}
 #repeg .scr-tab.on{background:#F4C35A;color:#1A1406;box-shadow:0 0 14px rgba(244,195,90,.6)}
 #repeg .scr-tab{font-family:'Silkscreen','JetBrains Mono',monospace;font-weight:400;letter-spacing:.04em}
 
+/* phones: no 3D under the hero text and fewer full-screen layers.
+   Android Chrome mixed the 3D ring plane with the headline and dropped tiles while scrolling. */
+@media (max-width: 720px), (hover: none) and (pointer: coarse){
+.orb{perspective:none}
+.orb-tilt{transform-style:flat!important;transform:scaleY(.25)!important}
+body::after{display:none}
+.shimmer{animation:none!important;background-position:50% 0}
+.rays{animation:none}
+.cr-stage,.cr-stage+div,h1,h1+p{transform:translateZ(0)}
+}
+
 </style>
 </head>
 <body>
